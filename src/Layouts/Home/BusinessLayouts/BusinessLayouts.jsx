@@ -7,24 +7,24 @@ const BusinessLayouts = () => {
   const businessPillars = [
     {
       number: "01",
-      category: "TRADE",
-      title: t("firstHead"),
-      description: t("firstText"),
-      link: "/about/trading",
-    },
-    {
-      number: "02",
-      category: "BUILD",
-      title: t("secHead"),
-      description: t("secText"),
-      link: "/about/contracting",
-    },
-    {
-      number: "03",
       category: "PEOPLE",
       title: t("thiHead"),
       description: t("thiText"),
       link: "/about/manpower",
+    },
+    {
+      number: "02",
+      category: "INSIGHT",
+      title: t("fiHead"),
+      description: t("fiText"),
+      link: "/about/consulting",
+    },
+    {
+      number: "03",
+      category: "TRADE",
+      title: t("firstHead"),
+      description: t("firstText"),
+      link: "/about/trading",
     },
     {
       number: "04",
@@ -35,10 +35,10 @@ const BusinessLayouts = () => {
     },
     {
       number: "05",
-      category: "INSIGHT",
-      title: t("fiHead"),
-      description: t("fiText"),
-      link: "/about/consulting",
+      category: "BUILD",
+      title: t("secHead"),
+      description: t("secText"),
+      link: "/about/contracting",
     },
   ];
 
