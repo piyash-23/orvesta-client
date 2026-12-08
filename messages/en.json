@@ -55,5 +55,78 @@
     "text2": "Official contact details will be added after confirmation.",
     "copyright": "© 2026, ORVESTA GLOBAL COMPANY SINCE 2010",
     "footTitle": "BUILDING A BETTER TOMORROW"
+  },
+
+  "aboutHero": {
+    "home": "Home",
+    "about": "About Us",
+    "subtitle": "The Company Behind The Vision",
+    "titleBlack": "Who We Are?",
+    "titleColor": "Beyond Business.",
+    "text": "ORVESTA GLOBAL COMPANY represents a diversified corporate identity built around business relationships, commercial opportunities and a commitment to responsible growth.",
+    "btn": "Discover Our Story",
+    "identity": "Our Corporate Identity",
+    "idenTitle": "Connecting Different Disciplines Through One Vision.",
+    "idenText": "We bring together different areas of business under one corporate identity, guided by shared values, professional relationships and a broader outlook."
+  },
+  "companyStory": {
+    "subtitle": "Our Background",
+    "title": "A Broader Perspective on Business.",
+    "titleText": "ORVESTA GLOBAL COMPANY is a diversified business organization with an identity shaped by multiple commercial disciplines and a shared corporate vision.",
+    "text1": "We recognize that modern business requires more than individual services or isolated commercial activities. It requires an understanding of relationships, resources, opportunities and the broader business environment.",
+    "text2": "Our corporate approach brings different business interests together under one identity. This allows us to maintain a consistent philosophy while engaging with different requirements, partners and opportunities.",
+    "text3": "We aim to build an organization recognized for its professional outlook, responsible business conduct and commitment to meaningful relationships.",
+    "one": "One Identity",
+    "shared": "Shared Values",
+    "outlook": "LOng-term Outlook",
+    "oneText": "A unified corporate presence across diverse business interests.",
+    "sharedText": "A consistent philosophy guiding our business relationships.",
+    "outlookText": "A focus on sustainable opportunities and meaningful growth."
+  },
+  "companyPhilosophy": {
+    "subtitle": "What We Stand For",
+    "title": "The Principles Behind Every Relationship.",
+    "text": "Our philosophy reflects the values that shape our corporate identity and influence the way we view business relationships.",
+    "trust": "Trust & Transparency",
+    "responsible": "Responsible Thinking",
+    "long": "Long-term Perspective",
+    "integrity": "Professional Integrity",
+    "trustText": "We value open communication, honest engagement and transparency in business relationships.",
+    "responsibleText": "We believe every business commitment should be approached with responsibility and clear understanding.",
+    "longText": "We prioritize meaningful relationships and opportunities that can contribute to lasting value.",
+    "integrityText": "We emphasize accountability, respect and professional conduct in our corporate interactions."
+  },
+  "corporateIdentity": {
+    "subtitle": "Our Corporate Identity",
+    "titleBlack": "Different Business Interests.",
+    "titleColor": "One Corporate Direction.",
+    "text": "Our corporate identity brings together five distinct business areas under a common organizational vision. Each area represents a different dimension of our overall business interests.",
+    "manpower": "Manpower Supply",
+    "consulting": "Consulting",
+    "trading": "Trading",
+    "investment": "Investment",
+    "contracting": "Contracting"
+  },
+  "businessOverview": {
+    "subtitle": "Business Scope",
+    "title": "A Diversified Business Identity.",
+    "text": "Our corporate interests extend across five business disciplines. Each area has its own focus, activities and dedicated business overview.",
+    "manpower": "Manpower Supply",
+    "consulting": "Consulting",
+    "trading": "Trading",
+    "investment": "Investment",
+    "contracting": "Contracting",
+    "manText": "WORKFORCE SOLUTIONS",
+    "consultText": "BUSINESS ADVISORY",
+    "tradeText": "COMMERCIAL ACTIVITIES",
+    "investText": "GROWTH OPPORTUNITIES",
+    "contractText": "PROJECT ACTIVITIES"
+  },
+  "futureDirection": {
+    "subtitle": "LOOKING AHEAD",
+    "title": "The Future Is Built Through Meaningful Connections.",
+    "text1": "We aspire to strengthen our corporate identity, develop valuable business relationships and explore opportunities across our areas of activity.",
+    "text2": "Our direction is guided by a commitment to responsible business engagement, continuous development and a broader perspective on the opportunities ahead.",
+    "foot": "BUILDING A BETTER TOMORROW"
   }
 }

@@ -1,2 +1,117 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+@import "tailwindcss";
+
+:root {
+  --ov-navy: #102746;
+  --ov-gold: #b49a5a;
+  --ov-bg: #f2f5fb;
+  --ov-white: #ffffff;
+  --ov-text: #687386;
+  --ov-border: #e5e8ee;
+}
+
+body {
+  background: var(--ov-white);
+  color: var(--ov-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Layout */
+
+.ov-container {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.ov-section {
+  background: var(--ov-white);
+}
+
+.ov-section-bg {
+  background: var(--ov-bg);
+}
+
+.ov-section-dark {
+  background: var(--ov-navy);
+}
+
+/* Typography */
+
+.ov-label {
+  color: var(--ov-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ov-title {
+  color: var(--ov-navy);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ov-description {
+  color: var(--ov-text);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Cards */
+
+.ov-card {
+  background: var(--ov-white);
+  border: 1px solid var(--ov-border);
+  transition: all 0.3s ease;
+}
+
+.ov-card:hover {
+  border-color: var(--ov-gold);
+  transform: translateY(-3px);
+}
+
+/* Buttons */
+
+.ov-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ov-navy);
+  color: var(--ov-white);
+  padding: 12px 24px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.ov-btn:hover {
+  background: var(--ov-gold);
+}
+
+/* Gold divider */
+
+.ov-divider {
+  height: 1px;
+  background: var(--ov-gold);
+}
+
+/* Dark panel */
+
+.ov-dark-panel {
+  background: var(--ov-navy);
+  color: var(--ov-white);
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .ov-container {
+    padding-inline: 20px;
+  }
+}
