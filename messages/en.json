@@ -233,5 +233,216 @@
     "ctaTitle": "Let's Build What's Next.",
     "ctaDescription": "Whether you are exploring a business opportunity, partnership or project, we welcome the opportunity to understand your requirements and move forward together.",
     "ctaButton": "Contact Our Team"
+  },
+
+  "OurBusiness": {
+    "eyebrow": "What We Do",
+    "heroTitle": "One Company.",
+    "heroHighlight": "Multiple Business Disciplines.",
+    "heroDescription": "ORVESTA GLOBAL COMPANY brings together diverse business disciplines under one corporate identity, connecting expertise, resources and opportunities to support a wide range of business requirements.",
+    "heroButton": "Explore Our Business",
+    "visualTitle": "Different Interests. One Corporate Vision.",
+    "visualDescription": "Five interconnected business divisions, guided by a shared commitment to professionalism, coordination and meaningful business relationships.",
+    "visualBadge": "Diversified Business Identity",
+
+    "overviewEyebrow": "Our Business Portfolio",
+    "overviewTitle": "A Diversified Business Portfolio.",
+    "overviewDescription": "Our business portfolio spans five key disciplines, each representing a distinct area of business activity. Together, they form a diversified corporate identity with a shared direction and purpose.",
+
+    "divisionsEyebrow": "Our Business Divisions",
+    "divisionsTitle": "Five Areas of Business. One Connected Vision.",
+    "divisionsDescription": "Explore our core business divisions and understand how each contributes to our broader business identity.",
+
+    "focusTitle": "Areas of Focus",
+
+    "divisions": [
+      {
+        "slug": "manpower-supply",
+        "category": "People",
+        "title": "Manpower Supply",
+        "shortDescription": "Workforce planning and supply solutions aligned with organizational and operational requirements.",
+        "description": "We focus on connecting workforce requirements with appropriate manpower solutions. Our approach emphasizes understanding organizational needs, workforce planning and supporting operational requirements through coordinated manpower services.",
+        "focusAreas": [
+          "Workforce requirement understanding",
+          "Manpower sourcing and supply coordination",
+          "Organizational workforce support",
+          "Operational manpower planning"
+        ]
+      },
+      {
+        "slug": "consulting",
+        "category": "Insight",
+        "title": "Consulting",
+        "shortDescription": "Business insight, structured thinking and practical recommendations for organizations.",
+        "description": "Our consulting division focuses on understanding business challenges, evaluating requirements and identifying practical directions. We emphasize structured thinking, informed perspectives and solutions aligned with organizational objectives.",
+        "focusAreas": [
+          "Business requirement assessment",
+          "Strategic thinking and planning",
+          "Business development insights",
+          "Practical recommendations"
+        ]
+      },
+      {
+        "slug": "trading",
+        "category": "Trade",
+        "title": "Trading",
+        "shortDescription": "Commercial sourcing, product supply and trading opportunities shaped around business requirements.",
+        "description": "Our trading activities are centered on commercial opportunities, sourcing requirements and product supply coordination. We aim to build business relationships and support trade activities through a professional and organized approach.",
+        "focusAreas": [
+          "Commercial sourcing",
+          "Product supply coordination",
+          "Trading opportunities",
+          "Supplier and business relationships"
+        ]
+      },
+      {
+        "slug": "investment",
+        "category": "Growth",
+        "title": "Investment",
+        "shortDescription": "Exploring business opportunities, investment relationships and sustainable growth initiatives.",
+        "description": "Our investment division represents our interest in exploring business opportunities and potential growth initiatives. We value careful consideration, long-term perspectives and meaningful business relationships when evaluating opportunities.",
+        "focusAreas": [
+          "Business opportunity exploration",
+          "Investment relationship development",
+          "Growth-oriented initiatives",
+          "Long-term business perspectives"
+        ]
+      },
+      {
+        "slug": "contracting",
+        "category": "Build",
+        "title": "Contracting",
+        "shortDescription": "Construction, renovation, building finishing and infrastructure-related project activities.",
+        "description": "Our contracting division focuses on construction-related activities, renovation requirements, building finishing and infrastructure-related projects. We emphasize project coordination, clear responsibilities and professional execution.",
+        "focusAreas": [
+          "Construction-related activities",
+          "Renovation and building finishing",
+          "Project coordination",
+          "Infrastructure-related project support"
+        ]
+      }
+    ],
+
+    "ecosystemEyebrow": "One Connected Business Identity",
+    "ecosystemTitle": "Different Capabilities. Shared Direction.",
+    "ecosystemDescription": "Our diversified portfolio brings multiple areas of business activity under one corporate vision, creating opportunities for coordination and meaningful business relationships.",
+    "ecosystemBannerTitle": "One Vision. Multiple Disciplines.",
+    "ecosystemBannerDescription": "Each business division maintains its own area of focus while contributing to the broader objectives and identity of ORVESTA GLOBAL COMPANY.",
+
+    "pillars": [
+      {
+        "title": "Shared Vision",
+        "description": "A unified corporate direction connects our diverse business interests and organizational objectives."
+      },
+      {
+        "title": "Connected Expertise",
+        "description": "Different areas of knowledge and business capabilities contribute to a broader corporate identity."
+      },
+      {
+        "title": "Meaningful Relationships",
+        "description": "Professional communication and collaboration help us build lasting relationships with clients and partners."
+      }
+    ],
+
+    "approachEyebrow": "Our Business Approach",
+    "approachTitle": "Clarity. Coordination. Commitment.",
+    "approachDescription": "Across every business division, we maintain a consistent approach focused on understanding requirements, aligning responsibilities and supporting effective execution.",
+
+    "approachSteps": [
+      {
+        "title": "Understand",
+        "description": "We listen to business requirements, understand objectives and identify the context of every opportunity."
+      },
+      {
+        "title": "Coordinate",
+        "description": "We align relevant expertise, responsibilities and resources around clearly defined requirements."
+      },
+      {
+        "title": "Execute",
+        "description": "We focus on professional coordination, responsible action and consistent follow-through."
+      }
+    ],
+
+    "ctaEyebrow": "Let's Connect",
+    "ctaTitle": "Let's Explore Business Opportunities.",
+    "ctaDescription": "Whether you are looking for business collaboration, commercial opportunities or project-related discussions, connect with ORVESTA GLOBAL COMPANY to explore possibilities together.",
+    "ctaButton": "Discuss With Our Team"
+  },
+
+  "Contact": {
+    "eyebrow": "Get In Touch",
+    "heroTitle": "Let's Start a",
+    "heroHighlight": "Conversation.",
+    "heroDescription": "Whether you have a business inquiry, partnership proposal or project opportunity, we would be pleased to hear from you. Connect with ORVESTA GLOBAL COMPANY and let's explore possibilities together.",
+    "heroButton": "Send an Inquiry",
+    "visualTitle": "Every Great Partnership Starts With a Conversation.",
+    "visualDescription": "We welcome meaningful discussions, new opportunities and professional relationships across our business divisions.",
+
+    "detailsEyebrow": "Contact Information",
+    "detailsTitle": "Connect With Our Team.",
+    "detailsDescription": "Reach out through your preferred communication channel. Our official channels are available for business inquiries and partnership discussions.",
+
+    "emailTitle": "Email Us",
+    "emailDescription": "Send us your business inquiries, proposals and questions through email.",
+    "emailPending": "Email address to be added",
+    "emailNotConfigured": "Our email address has not been configured yet. Please contact us through another available channel.",
+    "emailClientMessage": "Your email application should open with your inquiry details. Please review and send the email.",
+
+    "whatsappTitle": "WhatsApp",
+    "whatsappDescription": "Connect with us directly through WhatsApp for business communication.",
+    "whatsappAction": "Chat on WhatsApp",
+    "whatsappPending": "WhatsApp number to be added",
+
+    "facebookTitle": "Facebook Page",
+    "facebookDescription": "Follow our official Facebook page for company updates and business information.",
+    "facebookAction": "Visit Our Facebook Page",
+    "facebookPending": "Facebook page link to be added",
+
+    "formEyebrow": "Send Us a Message",
+    "formTitle": "Tell Us About Your Inquiry.",
+    "formDescription": "Share your requirements with us. Whether it is a business opportunity, project discussion or partnership proposal, we are interested in understanding how we can connect.",
+    "formSideTitle": "How Can We Help?",
+    "formSideDescription": "Choose the relevant business division and provide a few details about your inquiry. This helps us understand your requirements.",
+    "responseLabel": "Our Commitment",
+    "responseDescription": "We value every inquiry and aim to maintain clear and professional communication.",
+
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "nameError": "Name must contain at least 2 characters",
+
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "Enter your email address",
+    "emailError": "Please enter a valid email address",
+
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "Enter your phone number",
+
+    "divisionLabel": "Business Division",
+    "divisionPlaceholder": "Select a business division",
+
+    "divisions": {
+      "manpower": "Manpower Supply",
+      "consulting": "Consulting",
+      "trading": "Trading",
+      "investment": "Investment",
+      "contracting": "Contracting",
+      "other": "Other Inquiry"
+    },
+
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "What is your inquiry about?",
+
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "Tell us more about your requirements...",
+    "messageError": "Message must contain at least 10 characters",
+
+    "required": "This field is required",
+    "sending": "Preparing...",
+    "submitButton": "Send Your Inquiry",
+    "privacyNote": "Please avoid including passwords, financial credentials or other sensitive personal information in your message.",
+
+    "ctaEyebrow": "Let's Connect",
+    "ctaTitle": "We Look Forward to Hearing From You.",
+    "ctaDescription": "Have an opportunity in mind? Let's start a conversation and explore how we can work together."
   }
 }
