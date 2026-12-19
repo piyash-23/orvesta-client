@@ -5,27 +5,24 @@ import React from "react";
 
 const DashboardLayout = ({ children }) => {
   return (
-    <>
-      {/* navbar */}
-      <div className="min-h-screen bg-[#F8F9FC]">
-        {/* Desktop Sidebar */}
-        <Sidebar />
+    <div className="min-h-screen bg-[#F8F9FC]">
+      {/* Desktop Sidebar */}
+      <Sidebar />
 
-        {/* Main Content */}
-        <div className="min-h-screen lg:pl-[250px]">
-          <TopNavbar />
+      {/* Main Content */}
+      <div className="min-h-screen lg:pl-[250px]">
+        {/* Top Navbar */}
+        <TopNavbar />
 
-          <main className="px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:pb-8">
-            {children}
-          </main>
-        </div>
-
-        {/* Mobile Bottom Navigation */}
-        <MobileNav />
+        {/* Page Content */}
+        <main className="px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:pb-8">
+          {children}
+        </main>
       </div>
-      {/* children */}
-      {children}
-    </>
+
+      {/* Mobile Bottom Navigation */}
+      <MobileNav />
+    </div>
   );
 };
 

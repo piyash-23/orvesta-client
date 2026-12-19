@@ -128,5 +128,110 @@
     "text1": "We aspire to strengthen our corporate identity, develop valuable business relationships and explore opportunities across our areas of activity.",
     "text2": "Our direction is guided by a commitment to responsible business engagement, continuous development and a broader perspective on the opportunities ahead.",
     "foot": "BUILDING A BETTER TOMORROW"
+  },
+
+  "OurApproach": {
+    "eyebrow": "The ORVESTA Approach",
+    "heroTitle": "Clarity in Every",
+    "heroHighlight": "Connection.",
+    "heroDescription": "A thoughtful and coordinated approach to connecting expertise, managing responsibilities and creating meaningful business relationships across multiple disciplines.",
+    "heroButton": "Let's Connect",
+    "visualTitle": "Different Disciplines. One Direction.",
+    "visualDescription": "We bring people, resources and expertise together through a structured approach built on clarity, collaboration and commitment.",
+    "visualBadge": "Built Around Collaboration",
+
+    "philosophyEyebrow": "Our Philosophy",
+    "philosophyTitle": "A Clear Approach to Complex Business Needs.",
+    "philosophyDescription": "We believe successful business relationships begin with understanding. Every requirement deserves careful attention, clear communication and a coordinated response.",
+    "beliefTitle": "Our Way of Working",
+    "beliefDescription": "Rather than treating every business need as an isolated task, we connect the right capabilities, people and resources to create a more consistent and purposeful experience.",
+    "values": ["Integrity", "Professionalism", "Reliability"],
+
+    "frameworkEyebrow": "Our Approach Framework",
+    "frameworkTitle": "Four Principles. One Connected Process.",
+    "frameworkDescription": "Our approach brings structure to every engagement, helping us move from initial understanding to coordinated execution with purpose and accountability.",
+
+    "steps": [
+      {
+        "title": "Understand",
+        "description": "We take time to understand your objectives, requirements, operating environment and expectations."
+      },
+      {
+        "title": "Align",
+        "description": "We identify priorities, define responsibilities and connect the right expertise with your business needs."
+      },
+      {
+        "title": "Coordinate",
+        "description": "We bring people, resources and relevant business disciplines together through clear communication."
+      },
+      {
+        "title": "Deliver",
+        "description": "We focus on responsible execution, consistent follow-through and meaningful business outcomes."
+      }
+    ],
+
+    "processEyebrow": "How We Work",
+    "processTitle": "From Understanding to Action.",
+    "processDescription": "Every engagement follows a considered process designed to maintain clarity, coordination and accountability at every stage.",
+
+    "stages": [
+      {
+        "title": "Discover",
+        "description": "Understand the requirements, identify opportunities and establish the context."
+      },
+      {
+        "title": "Define",
+        "description": "Establish objectives, responsibilities, priorities and a practical direction."
+      },
+      {
+        "title": "Coordinate",
+        "description": "Connect the appropriate teams, capabilities and resources to move forward."
+      },
+      {
+        "title": "Execute",
+        "description": "Maintain communication, monitor progress and support consistent delivery."
+      }
+    ],
+
+    "principlesEyebrow": "What Guides Us",
+    "principlesTitle": "The Principles Behind Every Relationship.",
+    "principlesDescription": "Our working principles shape how we communicate, collaborate and build lasting relationships with clients and partners.",
+
+    "principles": [
+      {
+        "title": "Trust & Transparency",
+        "description": "We value open communication, clear expectations and responsible business practices."
+      },
+      {
+        "title": "Responsible Thinking",
+        "description": "We approach every responsibility with care, consideration and a focus on practical solutions."
+      },
+      {
+        "title": "Long-term Perspective",
+        "description": "We prioritize meaningful relationships and sustainable business opportunities over short-term gains."
+      },
+      {
+        "title": "Professional Integrity",
+        "description": "We maintain professional standards, accountability and consistency in everything we do."
+      }
+    ],
+
+    "businessEyebrow": "A Connected Business Identity",
+    "businessTitle": "Different Interests. One Corporate Direction.",
+    "businessDescription": "Our multidisciplinary structure allows different areas of expertise to work within one connected business vision.",
+    "businessBannerDescription": "A diversified business identity built around shared direction, coordinated capabilities and meaningful partnerships.",
+
+    "businesses": [
+      "Manpower Supply",
+      "Consulting",
+      "Trading",
+      "Investment",
+      "Contracting"
+    ],
+
+    "ctaEyebrow": "Let's Connect",
+    "ctaTitle": "Let's Build What's Next.",
+    "ctaDescription": "Whether you are exploring a business opportunity, partnership or project, we welcome the opportunity to understand your requirements and move forward together.",
+    "ctaButton": "Contact Our Team"
   }
 }

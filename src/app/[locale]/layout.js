@@ -1,4 +1,5 @@
 import { Poppins, Inter } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 import { NextIntlClientProvider } from "next-intl";
@@ -6,13 +7,16 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
+
 import { routing } from "@/i18n/routing";
+import QueryProvider from "@/components/providers/query-provider";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
@@ -48,7 +52,15 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className={`${inter.className} ${poppins.className}`}>
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <QueryProvider>
+            {children}
+            <Toaster
+              position="top-right"
+              richColors
+              closeButton
+              duration={3000}
+            />
+          </QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>

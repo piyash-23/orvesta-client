@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import logo from "../../../public/logo.png";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
+
 import {
   LayoutDashboard,
-  BookOpen,
   Users,
-  Activity,
   Bell,
+  UserRound,
+  Activity,
   Settings,
+  FileText,
 } from "lucide-react";
-import Image from "next/image";
+
+import logo from "../../../public/logo.png";
 
 const menuItems = [
   {
@@ -25,9 +28,19 @@ const menuItems = [
     icon: Users,
   },
   {
+    name: "CV Management",
+    href: "/dashboard/cvs",
+    icon: FileText,
+  },
+  {
     name: "Notifications",
     href: "/dashboard/notifications",
     icon: Bell,
+  },
+  {
+    name: "My Profile",
+    href: "/dashboard/profile",
+    icon: UserRound,
   },
   {
     name: "Activity Log",
@@ -46,17 +59,29 @@ export default function Sidebar() {
   const locale = pathname.split("/")[1] || "en";
 
   return (
-    <aside className="hidden lg:flex fixed left-0 top-0 z-40 h-screen w-[250px] flex-col bg-[#211F32] px-4 py-5 text-white">
+    <aside className="hidden lg:flex fixed left-0 top-0 z-40 h-screen w-[260px] flex-col bg-[#5B55B3] px-5 py-7 text-white">
       {/* Logo */}
-      <Link href={`/${locale}/`} className="mb-10 flex items-center gap-3 px-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#211F32]">
-          <Image src={logo} alt="Orvesta Logo" width={40} height={40} />
+      <Link href={`/${locale}/`} className="mb-12 flex items-center gap-3 px-2">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-md">
+          <Image
+            src={logo}
+            alt="Orvesta Logo"
+            width={40}
+            height={40}
+            className="h-9 w-9 object-contain"
+          />
         </div>
 
-        <span className="text-xl font-bold tracking-tight">Orvesta</span>
+        <span className="text-2xl font-bold tracking-tight">Orvesta</span>
       </Link>
 
       {/* Navigation */}
+      <div className="mb-4 px-3">
+        <p className="text-[10px] font-semibold uppercase tracking-[2px] text-white/50">
+          Main Menu
+        </p>
+      </div>
+
       <nav className="flex-1 space-y-2">
         {menuItems.map((item) => {
           const Icon = item.icon;
@@ -70,18 +95,36 @@ export default function Sidebar() {
             <Link
               key={item.name}
               href={`/${locale}${item.href}`}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+              aria-current={isActive ? "page" : undefined}
+              className={`group flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-300 ${
                 isActive
-                  ? "bg-[#D5F36A] text-[#211F32] shadow-lg"
-                  : "text-gray-300 hover:bg-white/10 hover:text-white"
+                  ? "bg-white text-[#5B55B3] shadow-lg shadow-[#39347D]/20"
+                  : "text-white/75 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <Icon size={19} strokeWidth={2} />
+              <Icon
+                size={20}
+                strokeWidth={isActive ? 2.5 : 2}
+                className="shrink-0"
+              />
+
               <span>{item.name}</span>
+
+              {isActive && (
+                <span className="ml-auto h-2 w-2 rounded-full bg-[#A99BEF]" />
+              )}
             </Link>
           );
         })}
       </nav>
+
+      {/* Bottom Info */}
+      <div className="mt-auto rounded-2xl border border-white/10 bg-white/10 p-4">
+        <p className="text-sm font-semibold text-white">Orvesta Dashboard</p>
+        <p className="mt-1 text-xs text-white/60">
+          Manage everything in one place.
+        </p>
+      </div>
     </aside>
   );
 }

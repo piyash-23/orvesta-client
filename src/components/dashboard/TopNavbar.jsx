@@ -1,8 +1,11 @@
 "use client";
 
 import { Search, Bell, Menu } from "lucide-react";
+import { useSession } from "@/lib/auth-client";
 
 export default function TopNavbar() {
+  const { data: session, isPending } = useSession();
+  const user = session?.user || null;
   return (
     <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-gray-100 bg-[#F8F9FC] px-4 sm:px-6 lg:px-8">
       {/* Mobile Logo */}
@@ -35,11 +38,11 @@ export default function TopNavbar() {
 
         <button className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D5F36A] text-sm font-bold text-[#211F32]">
-            T
+            {user?.name?.charAt(0)?.toUpperCase() || "U"}
           </div>
 
           <span className="hidden text-sm font-semibold text-[#211F32] sm:block">
-            Haha
+            {user?.name || "User"}
           </span>
         </button>
       </div>

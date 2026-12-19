@@ -2,27 +2,56 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Activity, Settings, UserRound } from "lucide-react";
+
+import {
+  LayoutDashboard,
+  Users,
+  Bell,
+  UserRound,
+  Activity,
+  Settings,
+  FileText,
+} from "lucide-react";
 
 const navItems = [
   {
     name: "Dashboard",
+    shortName: "Home",
     href: "/dashboard",
     icon: LayoutDashboard,
   },
   {
     name: "User Roles & Permissions",
+    shortName: "Users",
     href: "/dashboard/users",
+    icon: Users,
+  },
+  {
+    name: "CV Management",
+    href: "/dashboard/cvs",
+    icon: FileText,
+  },
+  {
+    name: "Notifications",
+    shortName: "Alerts",
+    href: "/dashboard/notifications",
+    icon: Bell,
+  },
+  {
+    name: "My Profile",
+    shortName: "Profile",
+    href: "/dashboard/profile",
     icon: UserRound,
   },
-
   {
     name: "Activity Log",
+    shortName: "Activity",
     href: "/dashboard/log",
     icon: Activity,
   },
   {
     name: "Settings",
+    shortName: "Settings",
     href: "/dashboard/settings",
     icon: Settings,
   },
@@ -33,8 +62,8 @@ export default function MobileNav() {
   const locale = pathname.split("/")[1] || "en";
 
   return (
-    <nav className="fixed bottom-0 left-0 z-50 w-full border-t border-gray-200 bg-white/95 px-2 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-5px_25px_rgba(0,0,0,0.06)] backdrop-blur-lg lg:hidden">
-      <div className="mx-auto flex max-w-lg items-center justify-around">
+    <nav className="fixed bottom-0 left-0 z-50 w-full border-t border-[#EAE7F7] bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_25px_rgba(79,73,165,0.10)] backdrop-blur-xl lg:hidden">
+      <div className="flex w-full items-center justify-between gap-1 overflow-x-auto px-2 pt-2 pb-1">
         {navItems.map((item) => {
           const Icon = item.icon;
 
@@ -47,22 +76,26 @@ export default function MobileNav() {
             <Link
               key={item.name}
               href={`/${locale}${item.href}`}
-              className="flex min-w-0 flex-1 flex-col items-center gap-1 py-1"
+              aria-label={item.name}
+              aria-current={isActive ? "page" : undefined}
+              className="flex min-w-[52px] flex-1 flex-col items-center justify-center gap-1"
             >
               <div
-                className={`flex h-9 w-12 items-center justify-center rounded-full transition-all duration-200 ${
-                  isActive ? "bg-[#D5F36A] text-[#211F32]" : "text-gray-400"
+                className={`flex h-9 w-10 items-center justify-center rounded-xl transition-all duration-300 ${
+                  isActive
+                    ? "bg-[#5B55B3] text-white shadow-md shadow-[#5B55B3]/25"
+                    : "text-[#9691B9] hover:bg-[#F2F0FC]"
                 }`}
               >
-                <Icon size={21} strokeWidth={2} />
+                <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
               </div>
 
               <span
-                className={`text-[10px] font-semibold ${
-                  isActive ? "text-[#211F32]" : "text-gray-400"
+                className={`max-w-full truncate text-[9px] font-semibold ${
+                  isActive ? "text-[#5B55B3]" : "text-[#9691B9]"
                 }`}
               >
-                {item.name}
+                {item.shortName}
               </span>
             </Link>
           );

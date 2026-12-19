@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -10,7 +10,7 @@ const languages = [
   { code: "ar", label: "العربية", flag: "🇸🇦" },
 ];
 
-const LanSwitch = () => {
+const LanSwitchContent = () => {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -36,7 +36,6 @@ const LanSwitch = () => {
 
   return (
     <div className="relative w-fit">
-      {/* Language Selector Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -66,10 +65,8 @@ const LanSwitch = () => {
         </svg>
       </button>
 
-      {/* Dropdown */}
       {isOpen && (
         <>
-          {/* Outside Click */}
           <div
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
@@ -99,7 +96,6 @@ const LanSwitch = () => {
                 >
                   <span className="flex items-center gap-3">
                     <span className="text-lg leading-none">{lang.flag}</span>
-
                     <span>{lang.label}</span>
                   </span>
 
@@ -125,6 +121,14 @@ const LanSwitch = () => {
         </>
       )}
     </div>
+  );
+};
+
+const LanSwitch = () => {
+  return (
+    <Suspense fallback={null}>
+      <LanSwitchContent />
+    </Suspense>
   );
 };
 
