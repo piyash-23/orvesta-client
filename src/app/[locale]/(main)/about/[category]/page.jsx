@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ActivityList from "@/components/about/ActivityList";
+import { Suspense } from "react";
 
 const CategoryDetails = async ({ params }) => {
   const { category, locale } = await params;
@@ -211,4 +212,17 @@ const CategoryDetails = async ({ params }) => {
     </main>
   );
 };
-export default CategoryDetails;
+
+export default function CategoryPage({ params }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <p className="text-sm text-gray-500">Loading category...</p>
+        </div>
+      }
+    >
+      <CategoryDetails params={params} />
+    </Suspense>
+  );
+}
