@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-export default function ActivityList({ activities, locale }) {
+export default function ActivityList({ activities = [], locale }) {
   const [search, setSearch] = useState("");
 
   const filteredActivities = useMemo(() => {
@@ -13,37 +13,25 @@ export default function ActivityList({ activities, locale }) {
     return activities.filter((activity) => {
       const title = activity.title?.[locale] || activity.title?.en || "";
 
+      const code = String(activity.code || "");
+
       return (
         title.toLowerCase().includes(query) ||
-        activity.code.toLowerCase().includes(query)
+        code.toLowerCase().includes(query)
       );
     });
   }, [activities, locale, search]);
 
   return (
     <div>
-      {/* Search */}
       <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
-          <svg
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8993A3]"
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search activities or codes..."
-            className="w-full border border-[#E0E5ED] bg-white py-3.5 pl-11 pr-4 text-xs text-[#10294B] outline-none transition placeholder:text-[#9AA4B2] focus:border-[#B69A55]"
+            className="w-full border border-[#E0E5ED] bg-white py-3.5 pl-4 pr-4 text-xs text-[#10294B] outline-none transition placeholder:text-[#9AA4B2] focus:border-[#B69A55]"
           />
         </div>
 
@@ -56,7 +44,6 @@ export default function ActivityList({ activities, locale }) {
         </p>
       </div>
 
-      {/* Activity Cards */}
       {filteredActivities.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredActivities.map((activity, index) => {
@@ -64,7 +51,7 @@ export default function ActivityList({ activities, locale }) {
 
             return (
               <article
-                key={activity.code}
+                key={activity.code || index}
                 className="group border border-[#E7EAF0] bg-white p-5 transition duration-300 hover:border-[#C2AA72]"
               >
                 <div className="mb-4 flex items-center justify-between">
@@ -73,7 +60,7 @@ export default function ActivityList({ activities, locale }) {
                   </span>
 
                   <span className="bg-[#F1F4FA] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#10294B]">
-                    {activity.code}
+                    {activity.code || "N/A"}
                   </span>
                 </div>
 

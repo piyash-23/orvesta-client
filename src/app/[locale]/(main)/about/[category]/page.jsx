@@ -6,14 +6,11 @@ const CategoryDetails = async ({ params }) => {
   const { category, locale } = await params;
 
   const res = await fetch(
-    `${process.env.SERVER_URL}/api/categories/${category}`,
+    `${process.env.SERVER_URL}/api/categories/${encodeURIComponent(category)}`,
     {
-      next: {
-        revalidate: 3600,
-      },
+      cache: "no-store",
     },
   );
-
   if (!res.ok) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center bg-[#F1F4FA]">
@@ -214,5 +211,4 @@ const CategoryDetails = async ({ params }) => {
     </main>
   );
 };
-
 export default CategoryDetails;
