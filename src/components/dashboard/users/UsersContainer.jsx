@@ -4,6 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Users, RefreshCw } from "lucide-react";
 import UsersTable from "./UsersTable";
 
+const API_BASE_URL = (process.env.NEXT_PUBLIC_SERVER_URL || "").replace(
+  /\/$/,
+  "",
+);
+
 export default function UsersContainer() {
   const {
     data: users = [],
@@ -15,10 +20,20 @@ export default function UsersContainer() {
   } = useQuery({
     queryKey: ["users"],
     queryFn: async () => {
-      const res = await fetch("/api/users");
+      if (!API_BASE_URL) {
+        throw new Error("NEXT_PUBLIC_SERVER_URL is not configured");
+      }
+
+      const res = await fetch(`${API_BASE_URL}/api/users`, {
+        method: "GET",
+        credentials: "include",
+      });
 
       if (!res.ok) {
-        throw new Error("Failed to fetch users");
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(
+          errBody.message || `Failed to fetch users (${res.status})`,
+        );
       }
 
       const result = await res.json();
