@@ -1,4 +1,4 @@
-import { Poppins, Inter } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -52,15 +52,14 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className={`${inter.className} ${poppins.className}`}>
         <NextIntlClientProvider messages={messages}>
-          <QueryProvider>
-            {children}
-            <Toaster
-              position="top-right"
-              richColors
-              closeButton
-              duration={3000}
-            />
-          </QueryProvider>
+          <QueryProvider>{children}</QueryProvider>
+
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            duration={3000}
+          />
         </NextIntlClientProvider>
       </body>
     </html>
