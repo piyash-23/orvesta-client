@@ -1,29 +1,18 @@
-import { NextResponse } from "next/server";
-
 export async function GET() {
   try {
-    const backendUrl = process.env.SERVER_URL;
+    const backendUrl = `${process.env.SERVER_URL}/api/users`;
 
-    if (!backendUrl) {
-      throw new Error("SERVER_URL is missing");
-    }
-
-    const res = await fetch(`${backendUrl}/api/users`, {
-      method: "GET",
+    const res = await fetch(backendUrl, {
       cache: "no-store",
-      headers: {
-        Accept: "application/json",
-      },
     });
 
     const text = await res.text();
 
     console.log("Express Status:", res.status);
+    console.log("Express Response:", text);
 
     if (!res.ok) {
-      console.error("Express API Error:", text);
-
-      return NextResponse.json(
+      return Response.json(
         {
           message: "Express API Error",
           details: text,
@@ -36,15 +25,14 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/json",
-        "Cache-Control": "no-store",
       },
     });
   } catch (error) {
     console.error("Next API Error:", error);
 
-    return NextResponse.json(
+    return Response.json(
       {
-        message: "Failed to connect to backend",
+        message: error.message,
       },
       { status: 500 },
     );
