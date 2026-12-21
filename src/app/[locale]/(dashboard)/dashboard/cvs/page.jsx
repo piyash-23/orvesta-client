@@ -17,7 +17,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-const API_URL = process.env.SERVER_URL || "http://localhost:5000";
+const API_URL = process.env.SERVER_URL ;
 
 export default function CVManagementPage() {
   const [users, setUsers] = useState([]);
