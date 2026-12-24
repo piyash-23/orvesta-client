@@ -1,7 +1,5 @@
 export const API_URL = process.env.NEXT_PUBLIC_SERVER_URL || "";
 
-console.log("BACKEND URL:", API_URL);
-
 export async function apiFetch(path, options = {}) {
   if (!API_URL) {
     throw new Error("Backend API URL is not configured");

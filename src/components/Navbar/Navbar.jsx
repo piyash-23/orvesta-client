@@ -96,8 +96,16 @@ export default function Navbar() {
           aria-expanded={isOpen}
           className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 transition-all hover:border-[#c98219]/50 hover:shadow-sm"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#26364b] text-sm font-bold text-white">
-            {user.name?.charAt(0)?.toUpperCase() || "U"}
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#26364b] text-sm font-bold text-white">
+            {user.image ? (
+              <img
+                src={user.image}
+                alt={user.name || "Profile"}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              user.name?.charAt(0)?.toUpperCase() || "U"
+            )}
           </div>
 
           <div className="text-left">

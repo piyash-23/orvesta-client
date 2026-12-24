@@ -6,9 +6,10 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff } from "lucide-react";
-import { signUp } from "@/lib/auth-client";
+import { signUp, signIn, authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { compressProfileImage } from "@/lib/image-compression";
 
 const signupSchema = z
   .object({
@@ -58,38 +59,133 @@ const SignupPage = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [profileImage, setProfileImage] = useState(null);
+  const [previewImage, setPreviewImage] = useState("");
+  const [compressing, setCompressing] = useState(false);
+
+  // image handling
+  const handleImageChange = async (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    try {
+      setCompressing(true);
+
+      const compressed = await compressProfileImage(file);
+
+      setProfileImage(compressed);
+      setPreviewImage(URL.createObjectURL(compressed));
+
+      toast.success(
+        `Photo compressed: ${(compressed.size / 1024).toFixed(1)} KB`,
+      );
+    } catch (error) {
+      toast.error(error.message || "Image compression failed");
+    } finally {
+      setCompressing(false);
+    }
+  };
+  // form submission
 
   const onSubmit = async (data) => {
+    if (compressing) {
+      return toast.error("Please wait for image compression");
+    }
+
     const { confirmPassword, terms, ...signupData } = data;
 
     try {
-      const result = await toast.promise(
-        signUp.email({
-          name: signupData.name,
-          email: signupData.email,
-          password: signupData.password,
-          phone: signupData.phone,
-        }),
-        {
-          loading: "Creating your account...",
-          success: "Account created successfully!",
-          error: "Signup failed!",
-        },
-      );
+      // Step 1: Create account
+
+      const result = await signUp.email({
+        name: signupData.name,
+        email: signupData.email,
+        password: signupData.password,
+        phone: signupData.phone,
+      });
+
+      console.log("SIGNUP RESULT:", result);
 
       if (result?.error) {
+        // console.error("BETTER AUTH ERROR:", {
+        //   code: result.error.code,
+        //   message: result.error.message,
+        //   status: result.error.status,
+        //   statusText: result.error.statusText,
+        // });
+
+        toast.error(result.error.message || "Signup failed");
         return;
       }
 
+      // Step 2: Upload profile photo
+
+      if (profileImage) {
+        try {
+          const sessionResult = await authClient.getSession();
+
+          if (!sessionResult?.data?.user) {
+            throw new Error("User session not found");
+          }
+
+          const formData = new FormData();
+          formData.append("photo", profileImage);
+
+          const response = await fetch("/api/profile-image", {
+            method: "POST",
+            credentials: "same-origin",
+            body: formData,
+          });
+
+          // Read response as text first
+          const responseText = await response.text();
+
+          // console.log("UPLOAD STATUS:", response.status);
+          // console.log("UPLOAD RESPONSE:", responseText);
+
+          let uploadResult;
+
+          try {
+            uploadResult = JSON.parse(responseText);
+          } catch {
+            throw new Error(
+              `Invalid server response: ${responseText.slice(0, 200)}`,
+            );
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              uploadResult.message || "Profile image upload failed",
+            );
+          }
+
+          toast.success("Profile picture uploaded successfully!");
+        } catch (error) {
+          console.error("Image upload error:", error);
+
+          toast.error(error.message || "Image upload failed");
+        }
+      }
+
+      // Step 3: Redirect
       router.replace("/");
     } catch (error) {
       console.error("Signup error:", error);
+      toast.error(error.message || "Something went wrong during signup");
     }
   };
 
-  const handleGoogleSignup = () => {
-    toast("Googlle signup clicked");
-    console.log("Google signup clicked");
+  // google signup
+  const handleGoogleSignup = async () => {
+    try {
+      await signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+    } catch (error) {
+      toast.error(error.message || "Google sign-in failed!");
+    }
   };
 
   const inputClass = (error) =>
@@ -120,11 +216,48 @@ const SignupPage = () => {
 
       {/* Signup Card */}
       <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        {/* Profile Photo */}
+        <div className="mb-6 flex flex-col items-center">
+          <label className="mb-3 text-sm font-medium text-[#26364B]">
+            Profile Photo
+          </label>
+
+          <label className="relative flex h-24 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 hover:border-[#C98219]">
+            {previewImage ? (
+              <img
+                src={previewImage}
+                alt="Profile preview"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="text-center">
+                <span className="text-2xl">+</span>
+                <p className="text-[10px] text-gray-500">Add Photo</p>
+              </div>
+            )}
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+            />
+          </label>
+
+          <p className="mt-2 text-xs text-gray-400">
+            {compressing
+              ? "Compressing photo..."
+              : profileImage
+                ? `${(profileImage.size / 1024).toFixed(1)} KB`
+                : "Optional · Automatically compressed"}
+          </p>
+        </div>
+
         {/* Google Signup */}
         <button
           type="button"
           onClick={handleGoogleSignup}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#26364B] transition hover:bg-gray-50"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#26364B] transition hover:bg-gray-50 cursor-pointer"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

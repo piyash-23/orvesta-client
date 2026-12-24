@@ -29,23 +29,23 @@ export default function TopNavbar() {
       </div>
 
       {/* Right side */}
-      <div className="ml-auto flex items-center gap-4">
-        <button className="relative rounded-full bg-white p-2.5 text-gray-500 hover:bg-gray-100">
-          <Bell size={20} />
+      <button className="flex items-center gap-2">
+        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#D5F36A] text-sm font-bold text-[#211F32]">
+          {user?.image ? (
+            <img
+              src={user.image}
+              alt={user?.name || "Profile"}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            user?.name?.charAt(0)?.toUpperCase() || "U"
+          )}
+        </div>
 
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
-        </button>
-
-        <button className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D5F36A] text-sm font-bold text-[#211F32]">
-            {user?.name?.charAt(0)?.toUpperCase() || "U"}
-          </div>
-
-          <span className="hidden text-sm font-semibold text-[#211F32] sm:block">
-            {user?.name || "User"}
-          </span>
-        </button>
-      </div>
+        <span className="hidden text-sm font-semibold text-[#211F32] sm:block">
+          {user?.name || "User"}
+        </span>
+      </button>
     </header>
   );
 }
