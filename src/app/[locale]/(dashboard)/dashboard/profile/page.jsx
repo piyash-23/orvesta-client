@@ -229,7 +229,7 @@ export default function UserProfilePage() {
 
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp"
+                      accept="image/*,.heic,.heif"
                       onChange={handleImageChange}
                       disabled={compressing || loading}
                       className="hidden"
