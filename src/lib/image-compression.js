@@ -1,5 +1,3 @@
-import heic2any from "heic2any";
-
 export async function compressProfileImage(file, maxSizeKB = 30) {
   if (!file) {
     throw new Error("Please select an image");
@@ -14,7 +12,16 @@ export async function compressProfileImage(file, maxSizeKB = 30) {
 
   try {
     // 1. Convert HEIC/HEIF to JPEG
+    // 1. Convert HEIC/HEIF to JPEG
     if (isHeic) {
+      if (typeof window === "undefined") {
+        throw new Error("Image conversion requires a browser");
+      }
+
+      const heicModule = await import("heic2any");
+
+      const heic2any = heicModule.default || heicModule;
+
       const converted = await heic2any({
         blob: file,
         toType: "image/jpeg",
@@ -23,7 +30,6 @@ export async function compressProfileImage(file, maxSizeKB = 30) {
 
       imageBlob = Array.isArray(converted) ? converted[0] : converted;
     }
-
     // 2. Load image
     const objectUrl = URL.createObjectURL(imageBlob);
 
